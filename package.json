@@ -13,17 +13,18 @@
     "typecheck": "nuxt prepare && nuxt typecheck",
     "test:core": "nuxt prepare && vitest run tests/core.test.ts",
     "test:integration": "node --test tests/integration.mjs",
-    "dev:dashboard": "node scripts/dashboard.mjs",
-    "test:browser": "node --test tests/dashboard-browser.mjs"
+    "test:browser": "node --test tests/dashboard-browser.mjs",
+    "dev:dashboard": "node scripts/dashboard.mjs"
   },
   "dependencies": {
-    "@nuxt-layers/clock": "github:nuxt-layers/clock#master",
+    "@nuxt-layers/clock": "github:nuxt-layers/clock#0f2ed2b88c199812ec090ee29fc7dab0f0be4fb2",
     "@nuxt-layers/configuration": "github:nuxt-layers/configuration#master",
     "nuxt": "^4.6.4",
     "vue": "^3.5.44",
     "vue-router": "^5.4.0",
     "pg": "^8.23.1",
-    "zod": "^4.6.5"
+    "zod": "^4.6.5",
+    "@nuxt-layers/theme-manager": "github:nuxt-layers/theme-manager#master"
   },
   "devDependencies": {
     "@types/node": "^24.13.6",
@@ -31,6 +32,7 @@
     "typescript": "6.0.3",
     "vue-tsc": "3.3.14",
     "vitest": "^4.0.0",
-    "playwright": "1.63.0"
+    "playwright": "1.63.0",
+    "@axe-core/playwright": "^4.10.0"
   }
 }
