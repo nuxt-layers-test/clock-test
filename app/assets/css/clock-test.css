@@ -1,0 +1,2 @@
+/* Installed Clock layer components are outside Tailwind's automatic source scan. */
+@source '../../../node_modules/@nuxt-layers/clock/app';
