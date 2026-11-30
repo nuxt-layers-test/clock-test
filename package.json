@@ -1,0 +1,33 @@
+{
+  "name": "clock-test",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.16.1",
+  "engines": {
+    "node": "26.13.0",
+    "pnpm": "12.16.1"
+  },
+  "scripts": {
+    "dev": "nuxt dev --host 127.0.0.1 --port 3118",
+    "build": "nuxt build",
+    "typecheck": "nuxt prepare && nuxt typecheck",
+    "test:core": "nuxt prepare && vitest run tests/core.test.ts",
+    "test:integration": "node --test tests/integration.mjs"
+  },
+  "dependencies": {
+    "@nuxt-layers/clock": "github:nuxt-layers/clock#47bbd66dcd975635d755693970cb47619fcf31db",
+    "@nuxt-layers/configuration": "github:nuxt-layers/configuration#master",
+    "nuxt": "^4.6.4",
+    "vue": "^3.5.44",
+    "vue-router": "^5.4.0",
+    "pg": "^8.23.1",
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "@types/node": "^24.13.6",
+    "@types/pg": "^8.23.1",
+    "typescript": "6.0.3",
+    "vue-tsc": "3.3.14",
+    "vitest": "^4.0.0"
+  }
+}
