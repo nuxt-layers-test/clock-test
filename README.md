@@ -2,11 +2,11 @@
 
 Local-only Nuxt host. Reuses Clock's optional diagnostic presentation and Theme Manager's public semantic vocabulary. No duplicate Clock GUI, private imports or direct provider control.
 
-## Candidate verification
+## Accepted baseline verification
 
-Clock PR #32 candidate `22cb5bac4aef8842f266a5f257e3ec6690af92c1` is temporarily pinned. Do not merge this pin. After Clock approval/squash merge, restore `github:nuxt-layers/clock#master`, refresh the lockfile and repeat affected checks.
+Clock PR #32 was squash merged at `7b005378bb19b28d5c4dedc0227ffee2cef24b7b`. Consume `github:nuxt-layers/clock#master` and record its resolved revision in the generated lockfile.
 
-From branch `change/clock-verification-dashboard`, with Node 26.13.0 and pnpm 12.16.1:
+From branch `change/clock-accepted-baseline`, with Node 26.13.0 and pnpm 12.16.1:
 
 ```powershell
 fnm use
@@ -19,7 +19,7 @@ $env:PLAYWRIGHT_BROWSERS_PATH = '0'
 pnpm exec playwright install chromium
 ```
 
-The candidate and new Theme Manager/Playwright dependencies require local lockfile regeneration. Review and commit the generated lockfile; it is not fabricated here.
+The accepted Clock revision and Theme Manager/Playwright dependencies require local lockfile regeneration. Review and commit the generated lockfile; it is not fabricated here.
 
 ## Dashboard verification
 
