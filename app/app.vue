@@ -16,6 +16,7 @@ useHead({ htmlAttrs: { class: computed(() => dark.value ? 'dark' : ''), style: c
     </header>
     <main id="main-content">
       <ClockDiagnostics endpoint="/api/clock-sample" />
+      <div class="px-step-md"><TestUtcEvidence /></div>
     </main>
   </div>
 </template>
