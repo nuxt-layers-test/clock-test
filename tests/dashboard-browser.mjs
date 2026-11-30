@@ -39,7 +39,8 @@ test('independent Clock diagnostic sample uses the real host endpoint', async ()
 test('Clock dashboard: interactive, appearance, responsive and automated accessibility', async () => {
   const browser = await chromium.launch()
   try {
-    const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, timezoneId: 'America/New_York', locale: 'en-GB' })
+    const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, timezoneId: 'America/New_York', locale: 'en-GB' })
+    const page = await context.newPage()
     const faults = []
     page.on('pageerror', error => faults.push(error.message))
     page.on('console', message => { if (/hydration/i.test(message.text()) && ['error','warning'].includes(message.type())) faults.push(message.text()) })
