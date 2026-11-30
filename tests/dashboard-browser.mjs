@@ -43,7 +43,8 @@ test('Clock dashboard: interactive, appearance, responsive and automated accessi
     const faults = []
     page.on('pageerror', error => faults.push(error.message))
     page.on('console', message => { if (/hydration/i.test(message.text()) && ['error','warning'].includes(message.type())) faults.push(message.text()) })
-    await page.goto(base, { waitUntil: 'domcontentloaded' })
+    const navigation = await page.goto(base, { waitUntil: 'domcontentloaded' })
+    assert.equal(navigation?.status(), 200, 'Clock dashboard index route must return HTTP 200')
     const panel = page.getByRole('region', { name: 'Clock diagnostics' })
     await panel.getByRole('heading', { name: 'Clock verification' }).waitFor()
     const utc = panel.locator('time[datetime]').first()
