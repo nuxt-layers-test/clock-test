@@ -4,7 +4,7 @@ Local-only Nuxt host. Reuses Clock's optional diagnostic presentation and Theme 
 
 ## Candidate verification
 
-Clock PR #32 candidate `5f425cac1bd198b520c2c1b7ff772742bd78e7d2` is temporarily pinned. Do not merge this pin. After Clock approval/squash merge, restore `github:nuxt-layers/clock#master`, refresh the lockfile and repeat affected checks.
+Clock PR #32 candidate `22cb5bac4aef8842f266a5f257e3ec6690af92c1` is temporarily pinned. Do not merge this pin. After Clock approval/squash merge, restore `github:nuxt-layers/clock#master`, refresh the lockfile and repeat affected checks.
 
 From branch `change/clock-verification-dashboard`, with Node 26.13.0 and pnpm 12.16.1:
 
