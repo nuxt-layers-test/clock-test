@@ -15,8 +15,7 @@ useHead({ htmlAttrs: { class: computed(() => dark.value ? 'dark' : ''), style: c
       </fieldset>
     </header>
     <main id="main-content">
-      <ClockDiagnostics endpoint="/api/clock-sample" />
-      <div class="px-step-md"><TestUtcEvidence /></div>
+      <NuxtPage />
     </main>
   </div>
 </template>
