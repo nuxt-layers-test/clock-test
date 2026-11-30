@@ -15,7 +15,7 @@
     "test:integration": "node --test tests/integration.mjs"
   },
   "dependencies": {
-    "@nuxt-layers/clock": "github:nuxt-layers/clock#034c4f094c4e400a427bc88bcc487e8c411e49f5",
+    "@nuxt-layers/clock": "github:nuxt-layers/clock#47bbd66dcd975635d755693970cb47619fcf31db",
     "@nuxt-layers/configuration": "github:nuxt-layers/configuration#master",
     "nuxt": "^4.6.4",
     "vue": "^3.5.44",
