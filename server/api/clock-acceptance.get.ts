@@ -6,6 +6,7 @@ import { keys, preferences } from '../../shared/clock-preferences'
 export default defineEventHandler(async (event) => {
   setResponseHeader(event, 'Cache-Control', 'no-store')
   const answer = await getConfiguration({ keys, visibility: 'server' })
+  if (!answer) throw createError({ statusCode: 503, statusMessage: 'Configuration unavailable' })
   const prefs = preferences(answer.values)
   const simulation = '2026-10-25T00:30:00.123456789Z'
   const clock = useRequiredServerClock({ now: () => simulation }, prefs)
