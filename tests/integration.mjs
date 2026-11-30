@@ -19,3 +19,16 @@ test('real Configuration platform preference through independent Nitro Clock con
   assert.equal(actual.sourceMode, 'isolated-simulation')
   assert.equal(actual.trustedTimeAssurance, 'not-verified')
 })
+
+test('real Configuration values are delivered through Clock-owned diagnostics', async () => {
+  const response = await fetch('http://127.0.0.1:3118/api/clock-sample', { signal: AbortSignal.timeout(10000) })
+  assert.equal(response.status, 200)
+  assert.match(response.headers.get('cache-control') ?? '', /no-store/)
+  const sample = await response.json()
+  assert.equal(sample.preferenceSource, 'host-resolved')
+  assert.equal(sample.preferences.timeZone, 'Europe/London')
+  assert.equal(sample.preferences.datePattern, 'dd/MM/yyyy')
+  assert.equal(sample.source, 'server-system-clock')
+  assert.equal(sample.assurance, 'not-verified')
+  assert.equal(sample.rules.evidence, 'runtime-reported')
+})
