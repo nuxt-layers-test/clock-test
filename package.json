@@ -11,7 +11,7 @@
     "dev": "nuxt dev --host 127.0.0.1 --port 3118",
     "build": "nuxt build",
     "typecheck": "nuxt prepare && nuxt typecheck",
-    "test:core": "vitest run tests/core.test.ts",
+    "test:core": "nuxt prepare && vitest run tests/core.test.ts",
     "test:integration": "node --test tests/integration.mjs"
   },
   "dependencies": {
