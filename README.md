@@ -4,7 +4,7 @@ Local-only Nuxt consumer. Consume Clock and Configuration through their publishe
 
 ## Candidate acceptance
 
-Clock PR #31 candidate `1801cd46b22e29c49d9aec0b2b8ac9d139580955` is temporarily pinned. Configuration follows its accepted master. Do not merge this candidate pin. After Clock acceptance/merge, restore `github:nuxt-layers/clock#master`, refresh the lockfile and repeat affected acceptance.
+Clock PR #31 candidate `034c4f094c4e400a427bc88bcc487e8c411e49f5` is temporarily pinned. Configuration follows its accepted master. Do not merge this candidate pin. After Clock acceptance/merge, restore `github:nuxt-layers/clock#master`, refresh the lockfile and repeat affected acceptance.
 
 From this repository on branch `change/clock-independent-acceptance` with Node 26.13.0 and pnpm 12.16.1:
 
