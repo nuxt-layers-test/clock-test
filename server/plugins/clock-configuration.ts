@@ -13,6 +13,7 @@ const connectionSchema = z.object({
 }).strict().refine(c => c.user === 'nl_' + c.schema + '_runtime')
 
 export default defineNitroPlugin(async (nitro) => {
+  if (process.env.CLOCK_TEST_MODE === 'dashboard') return // Explicit demonstration only; never acceptance.
   const path = process.env.CLOCK_TEST_CONFIGURATION_RUNTIME_FILE
   if (!path) throw new Error('Clock acceptance requires the Configuration owner runtime connection file')
   let connection: z.infer<typeof connectionSchema>
