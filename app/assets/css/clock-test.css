@@ -1,2 +1,4 @@
-/* Installed Clock layer components are outside Tailwind's automatic source scan. */
+/* Reuse the public semantic vocabulary without emitting its base theme twice. */
+@reference '@nuxt-layers/theme-manager/presentation.css';
 @source '../../../node_modules/@nuxt-layers/clock/app';
+@tailwind utilities;
