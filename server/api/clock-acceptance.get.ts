@@ -5,6 +5,7 @@ import { keys, preferences } from '../../shared/clock-preferences'
 // preferences. It accepts no caller-controlled scope, keys or time provider.
 export default defineEventHandler(async (event) => {
   setResponseHeader(event, 'Cache-Control', 'no-store')
+  if (process.env.CLOCK_TEST_MODE === 'dashboard') throw createError({ statusCode: 503, statusMessage: 'Integration acceptance disabled in dashboard mode' })
   const answer = await getConfiguration({ keys, visibility: 'server' })
   if (!answer) throw createError({ statusCode: 503, statusMessage: 'Configuration unavailable' })
   const prefs = preferences(answer.values)
