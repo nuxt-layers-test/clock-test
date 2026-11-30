@@ -8,6 +8,10 @@ describe('independent public Clock consumer', () => {
     const failing = createRequiredClock({ now: () => { throw new Error('unavailable') } })
     expect(() => failing.now()).toThrowError('CLOCK_INVALID_INPUT')
     expect(failing.parse('date', '2026-11-30').value).toBe('2026-11-30')
+    expect(failing.parseInterchange('rfc3339', '2026-11-30T18:33:00Z').value).toBe('2026-11-30T18:33:00Z')
+    expect(failing.parseInterchange('numericDate', 0).value).toBe('1970-01-01T00:00:00Z')
+    expect(failing.parseInterchange('httpDate', 'Sun, 06 Nov 1994 08:49:37 GMT').value).toBe('1994-11-06T08:49:37Z')
+    expect(() => failing.parseInterchange('httpDate', 'Sunday, 06-Nov-94 08:49:37 GMT')).toThrowError('CLOCK_INVALID_INPUT')
   })
   it('retains explicit instant, zone, DST, patterns and precision', () => {
     const clock = createRequiredClock({ now: () => '2026-10-25T00:30:00.123456789Z' })
