@@ -6,8 +6,8 @@ onBeforeUnmount(() => { if (timer !== undefined) clearInterval(timer) })
 </script>
 
 <template>
-  <aside class="mx-auto mb-step-lg max-w-[88rem] rounded-panel border border-edge-base-default bg-fill-base-default p-step-md text-pen-base-default" aria-label="Infrastructure UTC evidence">
-    <h2 class="text-heading font-semibold">Infrastructure UTC evidence</h2>
+  <aside class="space-y-step-sm rounded-panel border border-edge-base-default bg-fill-base-default p-step-md text-pen-base-default" aria-label="Infrastructure UTC evidence">
+    <h3 class="text-lg font-semibold">Infrastructure UTC evidence</h3>
     <p class="text-caption">Host-level evidence only. Clock does not certify synchronisation or authorise protected operations.</p>
     <p><strong>Publisher status:</strong> {{ error ? 'unavailable' : data?.status ?? 'waiting' }}</p>
     <dl v-if="!error && data?.evidence" class="grid grid-cols-1 gap-step-sm sm:grid-cols-2 lg:grid-cols-3">
