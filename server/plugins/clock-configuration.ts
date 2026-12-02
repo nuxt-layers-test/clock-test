@@ -1,4 +1,5 @@
 import { readFile } from 'node:fs/promises'
+import { join } from 'node:path'
 import { Pool } from 'pg'
 import { z } from 'zod'
 import { declarations } from '../../shared/clock-preferences'
@@ -14,11 +15,13 @@ const connectionSchema = z.object({
 
 export default defineNitroPlugin(async (nitro) => {
   if (process.env.CLOCK_TEST_MODE === 'dashboard') return // Explicit demonstration only; never acceptance.
-  const path = process.env.CLOCK_TEST_CONFIGURATION_RUNTIME_FILE
+  const root = process.env.LOCALAPPDATA
+  const path = process.env.CLOCK_TEST_CONFIGURATION_RUNTIME_FILE ||
+    (root ? join(root, 'NuxtLayers', 'development', 'owners', 'configuration_test', 'runtime.json') : undefined)
   if (!path) throw new Error('Clock acceptance requires the Configuration owner runtime connection file')
   let connection: z.infer<typeof connectionSchema>
   try { connection = connectionSchema.parse(JSON.parse(await readFile(path, 'utf8'))) }
-  catch { throw new Error('Invalid Configuration owner runtime connection file') }
+  catch { throw new Error('Configuration owner runtime connection file unavailable or invalid') }
   const { schema, ...credentials } = connection
   const pool = new Pool({ ...credentials, max: 2, connectionTimeoutMillis: 5000 })
   pool.on('error', () => { console.error('Clock acceptance: Configuration database connection lost') })

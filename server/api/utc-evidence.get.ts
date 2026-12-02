@@ -1,4 +1,5 @@
 import { readFile } from 'node:fs/promises'
+import { join } from 'node:path'
 import { z } from 'zod'
 
 // Read only selected fields from Infrastructure's published consumer record.
@@ -23,7 +24,9 @@ const evidence = z.object({
 
 export default defineEventHandler(async event => {
   setResponseHeader(event, 'Cache-Control', 'no-store')
-  const path = process.env.CLOCK_TEST_UTC_EVIDENCE_FILE
+  const root = process.env.ProgramData
+  const path = process.env.CLOCK_TEST_UTC_EVIDENCE_FILE ||
+    (root ? join(root, 'NuxtLayers-UTC', 'consumer', 'status.json') : undefined)
   if (!path) return { status: 'not-configured' as const, evidence: null }
   try {
     const value = evidence.parse(JSON.parse(await readFile(path, 'utf8')))
