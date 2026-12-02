@@ -17,7 +17,7 @@
     "dev:dashboard": "node scripts/dashboard.mjs"
   },
   "dependencies": {
-    "@nuxt-layers/clock": "github:nuxt-layers/clock#master",
+    "@nuxt-layers/clock": "github:nuxt-layers/clock#6ef32b4a27fa11e8ab272df29a4598a6d889104d",
     "@nuxt-layers/configuration": "github:nuxt-layers/configuration#master",
     "nuxt": "^4.6.4",
     "vue": "^3.5.44",
