@@ -1,6 +1,7 @@
 <template>
   <div>
-    <ClockDiagnostics endpoint="/api/clock-sample" />
-    <div class="px-step-md"><TestUtcEvidence /></div>
+    <ClockDiagnostics endpoint="/api/clock-sample">
+      <template #infrastructure-assurance><TestUtcEvidence /></template>
+    </ClockDiagnostics>
   </div>
 </template>
