@@ -44,13 +44,13 @@ Browser checks cover the real sample API, preferences, zone filtering, patterns,
 
 Stop the dashboard server before starting integration mode. Requires the Docker Desktop development stack, accepted Configuration-owned migrated PostgreSQL schema and its existing runtime connection file. Register the six Clock preferences in the Configuration-owning host and persist `clock.time-zone = Europe/London` via the governed Configuration change flow; retain the default date pattern. Do not create a Clock database or write directly to Configuration tables.
 
-Terminal 1:
+Terminal 1 (the standard Configuration acceptance owner runtime file is discovered from LOCALAPPDATA):
 
 ```powershell
-Remove-Item Env:CLOCK_TEST_MODE -ErrorAction SilentlyContinue
-$env:CLOCK_TEST_CONFIGURATION_RUNTIME_FILE = '<absolute path to Configuration owner runtime.json>'
 pnpm dev
 ```
+
+For a different approved Configuration owner, set `CLOCK_TEST_CONFIGURATION_RUNTIME_FILE` in a local, Git-ignored `.env` file. Do not store credentials in the repository. Dashboard mode remains explicitly separate; an unavailable database never selects dashboard mode automatically.
 
 Terminal 2:
 
@@ -65,11 +65,7 @@ Both the persisted platform-provenance acceptance endpoint and the real Clock di
 
 ## Infrastructure UTC publisher evidence
 
-Infrastructure's current `utc-assurance` resource publishes a read-only desktop consumer record at `%ProgramData%/NuxtLayers-UTC/consumer/status.json`. After the infrastructure owner has provisioned the publisher and approved reader ACL, optionally set in terminal 1 before starting either server:
-
-```powershell
-$env:CLOCK_TEST_UTC_EVIDENCE_FILE = Join-Path $env:ProgramData 'NuxtLayers-UTC/consumer/status.json'
-```
+Infrastructure's current `utc-assurance` resource publishes a read-only desktop consumer record at `%ProgramData%/NuxtLayers-UTC/consumer/status.json`. After the infrastructure owner has provisioned the publisher and approved reader ACL, the standard path is discovered automatically in either mode. An alternative approved path may be set using `CLOCK_TEST_UTC_EVIDENCE_FILE` in a local, Git-ignored `.env` file.
 
 To require actual readable evidence during the independent browser suite, set in terminal 2:
 
