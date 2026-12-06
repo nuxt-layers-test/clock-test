@@ -1,4 +1,5 @@
 /* Reuse the public semantic vocabulary without emitting its base theme twice. */
 @reference '@nuxt-layers/theme-manager/presentation.css';
 @source '../../../node_modules/@nuxt-layers/clock/app';
+@import '@nuxt-layers/ui/tailwind.css';
 @tailwind utilities;

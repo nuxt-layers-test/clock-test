@@ -6,7 +6,7 @@ Local-only Nuxt host. Reuses Clock's optional diagnostic presentation and Theme 
 
 Clock PR #32 was squash merged at `7b005378bb19b28d5c4dedc0227ffee2cef24b7b`. Consume `github:nuxt-layers/clock#master` and record its resolved revision in the generated lockfile.
 
-From branch `change/clock-accepted-baseline`, with Node 26.13.0 and pnpm 12.16.1:
+From branch `change/clock-presentation-standard`, with Node 26.14.0 and pnpm 12.25.1:
 
 ```powershell
 fnm use
@@ -44,9 +44,17 @@ Browser checks cover the real sample API, preferences, zone filtering, patterns,
 
 Stop the dashboard server before starting integration mode. Requires the Docker Desktop development stack, accepted Configuration-owned migrated PostgreSQL schema and its existing runtime connection file. Register the six Clock preferences in the Configuration-owning host and persist `clock.time-zone = Europe/London` via the governed Configuration change flow; retain the default date pattern. Do not create a Clock database or write directly to Configuration tables.
 
-Terminal 1 (the standard Configuration acceptance owner runtime file is discovered from LOCALAPPDATA):
+Terminal 1 (the standard Configuration acceptance owner runtime file is discovered from LOCALAPPDATA). To explicitly provision the missing platform time zone in the dedicated configuration_test owner, use:
 
 ```powershell
+$env:CLOCK_TEST_PROVISION_PLATFORM = '1'
+pnpm dev
+```
+
+The opt-in startup operation uses separate synthetic requester and approver identities, the public Configuration change workflow and the actual runtime database. It is idempotent for an already persisted Europe/London platform value, rejects other database owners and refuses to proceed when existing platform changes need resolution. It registers no HTTP authentication resolver or mutation route. Stop the server once provisioned, remove the environment flag and restart normally:
+
+```powershell
+Remove-Item Env:CLOCK_TEST_PROVISION_PLATFORM -ErrorAction SilentlyContinue
 pnpm dev
 ```
 
