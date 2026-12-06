@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const { data, error, status, refresh } = useFetch('/api/utc-evidence', { server: false, cache: 'no-store' })
+const { data, error, status, refresh } = useFetch('/api/utc-evidence', { server: false, immediate: false, cache: 'no-store', dedupe: 'defer' })
 const state = computed(() => {
   if (error.value || data.value?.status === 'unavailable' || data.value?.status === 'not-configured') return 'unavailable'
   if (!data.value) return 'checking'
@@ -10,7 +10,11 @@ const state = computed(() => {
 })
 const tone = computed(() => state.value === 'unavailable' ? 'error' : state.value === 'degraded' || state.value === 'uncertain' ? 'warning' : 'info')
 let timer: ReturnType<typeof setInterval> | undefined
-onMounted(() => { timer = setInterval(() => { void refresh() }, 5000) })
+onMounted(() => {
+  // Keep SSR and initial hydration identical; begin client-only polling after mount.
+  void refresh()
+  timer = setInterval(() => { void refresh() }, 5000)
+})
 onBeforeUnmount(() => { if (timer !== undefined) clearInterval(timer) })
 </script>
 
@@ -31,6 +35,6 @@ onBeforeUnmount(() => { if (timer !== undefined) clearInterval(timer) })
       <div><dt>Observed at</dt><dd class="wrap-anywhere">{{ data.evidence.observedAt }}</dd></div>
       <div><dt>Valid until</dt><dd class="wrap-anywhere">{{ data.evidence.validUntil ?? 'Unknown' }}</dd></div>
     </dl>
-      <UiButton variant="secondary" touch-target :busy="status === 'pending'" @click="refresh()">Refresh assurance</UiButton>
+    <UiButton variant="secondary" touch-target :busy="status === 'pending'" @click="refresh()">Refresh assurance</UiButton>
   </UiSurface>
 </template>
